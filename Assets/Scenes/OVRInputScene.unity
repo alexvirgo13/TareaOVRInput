@@ -9233,7 +9233,6 @@ GameObject:
   - component: {fileID: 1366492441}
   - component: {fileID: 1366492440}
   - component: {fileID: 1366492442}
-  - component: {fileID: 1366492443}
   m_Layer: 0
   m_Name: '[BuildingBlock] Controller Tracking Right'
   m_TagString: Untagged
@@ -9317,32 +9316,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1366492438}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26150002b4887ef4bb0457c9842b8aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::shootBullet
-  Bullet: {fileID: 1445748996}
-  shootForce: 80
-  shootPoint: {fileID: 308275680}
---- !u!114 &1366492443
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1366492438}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ecd04a497eae1354693321c46845caf8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LanzarBolas
-  bulletPrefab: {fileID: 1445748996}
-  limitThrow: 1.5
-  force: 4
   latency: 0.5
-  clip1: {fileID: 2460798210113038985, guid: 82e81aa900dddbb4694981e200cfe216, type: 3}
-  audioSource: {fileID: 63953725}
+  shootForce: 80
+  Bullet: {fileID: 1445748996}
+  gameController: {fileID: 0}
+  shootPoint: {fileID: 308275680}
+  hapticClip: {fileID: 0}
+  audioSource: {fileID: 0}
 --- !u!1 &1380747976
 GameObject:
   m_ObjectHideFlags: 0
@@ -9814,9 +9799,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26150002b4887ef4bb0457c9842b8aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::shootBullet
-  Bullet: {fileID: 9003710302318713911, guid: b5119a1c42bb7074585468067eeda89d, type: 3}
+  latency: 0.5
   shootForce: 10
+  Bullet: {fileID: 9003710302318713911, guid: b5119a1c42bb7074585468067eeda89d, type: 3}
+  gameController: {fileID: 0}
   shootPoint: {fileID: 308275680}
+  hapticClip: {fileID: 0}
+  audioSource: {fileID: 0}
 --- !u!1 &1448811608
 GameObject:
   m_ObjectHideFlags: 0
@@ -10543,6 +10532,7 @@ GameObject:
   - component: {fileID: 1550805639}
   - component: {fileID: 1550805641}
   - component: {fileID: 1550805640}
+  - component: {fileID: 1550805642}
   m_Layer: 0
   m_Name: '[BuildingBlock] Controller Tracking Left'
   m_TagString: Untagged
@@ -10619,6 +10609,24 @@ MonoBehaviour:
   installationRoutineCheckpoint:
     _installationRoutineId: 
     _installationVariants: []
+--- !u!114 &1550805642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550805638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecd04a497eae1354693321c46845caf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LanzarBolas
+  bulletPrefab: {fileID: 9003710302318713911, guid: b5119a1c42bb7074585468067eeda89d, type: 3}
+  limitThrow: 1.5
+  force: 4
+  latency: 0.5
+  clip1: {fileID: 2460798210113038985, guid: 82e81aa900dddbb4694981e200cfe216, type: 3}
+  audioSource: {fileID: 63953725}
 --- !u!1 &1564645292
 GameObject:
   m_ObjectHideFlags: 0

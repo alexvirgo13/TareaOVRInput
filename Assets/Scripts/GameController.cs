@@ -18,17 +18,19 @@ public class GameController : MonoBehaviour
 
     void Start()
     {
-        _cans = new List<GameObject>(GameObject.FindGameObjectsWithTag("Cans"));
+        //_cans = new List<GameObject>(GameObject.FindGameObjectsWithTag("Cans"));
 
     }
 
     public void TargetHit(GameObject go)
     {
         Debug.Log("Score: " + _score);
-        if (_cans.Contains(go))
+        //if (_cans.Contains(go))
+        if (go.CompareTag("Cans"))
         {
-            _score += 10;
-            _cans.Remove(go);
+            go.tag = "Untagged";
+            _score += 10; // Cambia la etiqueta del objeto a "Untagged" para que no se pueda volver a puntuar
+            //_cans.Remove(go);
             Debug.Log("Score " + _score);
             scoreText.text = "Score: " + _score;
             Destroy(go, 5);

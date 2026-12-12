@@ -26,31 +26,31 @@ public class ThrowBullet : MonoBehaviour
             return;
         }
 
-        Vector3 velocityController = OVRInput.GetLocalControllerVelocity(OVRInput.Controller.RTouch);
-        Quaternion rotationController = OVRInput.GetLocalControllerRotation(OVRInput.Controller.RTouch);
+        Vector3 velocityController = OVRInput.GetLocalControllerVelocity(OVRInput.Controller.LTouch);
+        Quaternion rotationController = OVRInput.GetLocalControllerRotation(OVRInput.Controller.LTouch);
 
         float velocity = velocityController.magnitude;
 
        
         Vector3 forwardDirection = rotationController * Vector3.forward;
 
-        // Ahora hacemos el Dot entre la dirección del movimiento (velocidad normalizada) y la dirección del mando
+        // Ahora hacemos el Dot entre la direcciï¿½n del movimiento (velocidad normalizada) y la direcciï¿½n del mando
         bool isThrow = Vector3.Dot(velocityController.normalized, forwardDirection) > 0;
 
         if (velocity > limitThrow && isThrow)
         {
 
 
-            // SOLUCIÓN: Usamos la posición y rotación globales del Transform en el mundo
+            // SOLUCIï¿½N: Usamos la posiciï¿½n y rotaciï¿½n globales del Transform en el mundo
             Vector3 worldpositionController = transform.position;
             Quaternion worldrotationController = transform.rotation;
             shootBullet(worldpositionController, worldrotationController, velocityController);
 
-            // Vector3 positionController = OVRInput.GetLocalControllerPosition(OVRInput.Controller.RTouch);
+            // Vector3 positionController = OVRInput.GetLocalControllerPosition(OVRInput.Controller.LTouch);
 
             //shootBullet(positionController, rotationController, velocityController);
 
-            player.Play(Oculus.Haptics.Controller.Right);
+            player.Play(Oculus.Haptics.Controller.Left);
 
             if (audioSource != null) audioSource.Play();
 
@@ -62,7 +62,7 @@ public class ThrowBullet : MonoBehaviour
     private void shootBullet(Vector3 positionController, Quaternion rotationController, Vector3 velocityController)
     {
         GameObject bala = Instantiate(bulletPrefab, positionController, rotationController);
-        Rigidbody rb = bala.GetComponent<Rigidbody>();
+        Rigidbody rb = bala.GetComponentInChildren<Rigidbody>();
 
         if (rb != null)
         {

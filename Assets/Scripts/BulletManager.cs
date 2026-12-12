@@ -1,17 +1,18 @@
 using UnityEngine;
 
-public class bulletManager : MonoBehaviour
+public class BulletManager : MonoBehaviour
 {
     public GameController gameController;
 
     void OnCollisionEnter(Collision obj)
     {
         Debug.Log("Derribado");
-
-        gameController.TargetHit(obj.gameObject);
+        //if (gameController != null)
+            gameController.TargetHit(obj.gameObject);
+        
 
         //if (GameController.Instance != null)
-        //    GameController.Instance.TargetHit(obj.gameObject);
+        //   GameController.Instance.TargetHit(obj.gameObject);
     }
 
 
