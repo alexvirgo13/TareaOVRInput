@@ -6,6 +6,8 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 
+/.vscode/
+
 # Visual Studio / Rider cache files
 .vs/
 .idea/
